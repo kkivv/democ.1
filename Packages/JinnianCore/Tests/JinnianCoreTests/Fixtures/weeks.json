@@ -1,0 +1,8 @@
+[
+  {"day":"2026-12-28","offsetWeeks":0,"monday":"2026-12-28","sunday":"2027-01-03"},
+  {"day":"2027-01-03","offsetWeeks":0,"monday":"2026-12-28","sunday":"2027-01-03"},
+  {"day":"2027-01-03","offsetWeeks":1,"monday":"2027-01-04","sunday":"2027-01-10"},
+  {"day":"2027-01-04","offsetWeeks":-1,"monday":"2026-12-28","sunday":"2027-01-03"},
+  {"day":"2028-02-29","offsetWeeks":0,"monday":"2028-02-28","sunday":"2028-03-05"},
+  {"day":"2026-10-08","offsetWeeks":-1,"monday":"2026-09-28","sunday":"2026-10-04"}
+]

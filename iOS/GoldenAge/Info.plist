@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>NSSupportsLiveActivities</key><true/>
+    <key>NSLocationWhenInUseUsageDescription</key>
+    <string>仅在你选择所在地区天气时获取附近天气，向天气服务发送约到 0.1 度的经纬度。</string>
+    <key>UIBackgroundModes</key><array><string>fetch</string></array>
+    <key>BGTaskSchedulerPermittedIdentifiers</key>
+    <array><string>dev.xiang.jinnian.alpha.course-refresh</string></array>
+    <key>CFBundleURLTypes</key>
+    <array><dict>
+        <key>CFBundleURLName</key><string>dev.xiang.jinnian.alpha.course</string>
+        <key>CFBundleURLSchemes</key><array><string>goldenage</string></array>
+    </dict></array>
+</dict>
+</plist>

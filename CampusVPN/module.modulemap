@@ -1,0 +1,4 @@
+module CampusBridge {
+  header "CampusBridge.h"
+  export *
+}
