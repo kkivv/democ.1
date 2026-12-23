@@ -1,0 +1,58 @@
+name: Build GoldenAge C.1 IPA
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - master
+
+permissions:
+  contents: read
+
+jobs:
+  iphone:
+    runs-on: macos-26
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - name: Setup Go 1.24
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.24'
+          cache: false
+
+      - name: Core and project checks
+        run: |
+          xcodebuild -version
+          go version
+          sed -i '' 's/\r$//' CampusVPN/build.sh
+          chmod +x CampusVPN/build.sh
+          plutil -lint iOS/GoldenAge.xcodeproj/project.pbxproj iOS/GoldenAge/Info.plist iOS/CourseIsland/Info.plist
+          swift test --package-path Packages/JinnianCore
+
+      - name: Build application, CampusVPN and Live Activity
+        run: |
+          set -eo pipefail
+          xcodebuild -quiet -project iOS/GoldenAge.xcodeproj -scheme GoldenAge \
+            -configuration Release -destination 'generic/platform=iOS' \
+            -derivedDataPath "$RUNNER_TEMP/Release" CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
+          app="$RUNNER_TEMP/Release/Build/Products/Release-iphoneos/GoldenAge.app"
+          xcrun lipo "$app/GoldenAge" -verify_arch arm64
+          xcrun lipo "$app/PlugIns/CourseIsland.appex/CourseIsland" -verify_arch arm64
+          test -f "$app/Regions.json"
+          test "$(plutil -extract NSSupportsLiveActivities raw "$app/Info.plist")" = true
+          mkdir Payload
+          ditto "$app" Payload/GoldenAge.app
+          zip -qry GoldenAge-C.1-unsigned.ipa Payload
+          unzip -tq GoldenAge-C.1-unsigned.ipa
+
+      - uses: actions/upload-artifact@v6
+        with:
+          name: GoldenAge-C.1
+          path: GoldenAge-C.1-unsigned.ipa
+          retention-days: 3
+          compression-level: 0
